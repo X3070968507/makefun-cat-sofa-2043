@@ -181,7 +181,7 @@ def draw():
     c.ellipse(540, 900, 330, 64, RUG)
 
     # ---- sofa (centre-right) ----
-    c.ellipse(620, 838, 330, 40, (120, 70, 44))          # shadow
+    c.ellipse(620, 830, 318, 26, (150, 58, 54))          # soft shadow on rug
     for lx in (352, 852):                                 # legs
         c.rect(lx, 768, lx + 26, 838, (96, 62, 40))
     c.rrect(320, 372, 920, 660, 64, TEAL_D)               # back
@@ -194,6 +194,12 @@ def draw():
     c.rrect(836, 556, 924, 776, 40, TEAL)
     c.rrect(404, 616, 624, 760, 34, TEAL_L)               # seat cushions
     c.rrect(624, 616, 836, 760, 34, TEAL_L)
+    # cushion piping + a soft top highlight so the seats read as padded
+    for x0, x1 in ((420, 608), (640, 820)):
+        c.line(x0, 636, x1, 636, 6, (96, 182, 180))
+        c.line(x0, 742, x1, 742, 6, TEAL)
+    c.line(372, 438, 588, 438, 6, (96, 182, 180))
+    c.line(640, 438, 856, 438, 6, (96, 182, 180))
     c.rect(404, 740, 836, 786, TEAL_D)                    # base
     # throw pillows
     c.rrect(428, 500, 556, 628, 30, PILLOW)
@@ -221,8 +227,11 @@ def draw():
         c.arc(448, 848, 38, 30, a, a + 2.4, 5, (178, 66, 62))
 
     # paw-print trail: from the sofa, straight to the suspect
-    trail = [(700, 812, 0.9, 2.6), (612, 846, 0.95, 2.9), (520, 826, 1.0, 3.2),
-             (438, 862, 1.0, 3.5), (356, 838, 1.05, 3.8)]
+    # stray bits of stuffing scattered on the rug below the tear
+    for sx, sy, sr in ((668, 818, 14), (726, 842, 11), (792, 820, 13), (612, 852, 9)):
+        c.circle(sx, sy, sr, WHITE)
+    trail = [(700, 868, 0.95, 2.6), (604, 898, 1.0, 2.9), (512, 876, 1.0, 3.2),
+             (430, 906, 1.05, 3.5), (350, 884, 1.05, 3.8)]
     for x, y, s, a in trail:
         paw(c, x, y, s, (96, 62, 48), a)
     paw(c, 640, 700, 0.8, (20, 74, 78), 0.4)              # print ON the sofa
