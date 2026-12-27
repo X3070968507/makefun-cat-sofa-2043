@@ -202,6 +202,11 @@ def draw():
     c.line(640, 438, 856, 438, 6, (96, 182, 180))
     c.rect(404, 740, 836, 786, TEAL_D)                    # base
     # throw pillows
+    # tufted buttons on the back cushions
+    for bx in (440, 520, 700, 788):
+        for by in (472, 548):
+            c.circle(bx, by, 9, TEAL_D)
+            c.circle(bx - 3, by - 3, 3, TEAL_L)
     c.rrect(428, 500, 556, 628, 30, PILLOW)
     c.rrect(452, 524, 532, 604, 22, (248, 200, 120))
     c.rrect(700, 492, 828, 620, 30, PILLOW2)
@@ -246,6 +251,15 @@ def draw():
     # body
     c.ellipse(cx, base - 118, 104, 124, ORANGE)
     c.ellipse(cx, base - 84, 62, 88, CREAM_CAT)           # belly
+    # chest fluff: little zigzag tuft under the chin
+    c.polygon([(cx - 34, base - 188), (cx - 17, base - 162), (cx, base - 190),
+               (cx + 17, base - 162), (cx + 34, base - 188), (cx + 24, base - 210),
+               (cx - 24, base - 210)], CREAM_CAT)
+    # tail stripes
+    for a in (3.1, 3.7, 4.3):
+        tx = cx - 96 + 92 * math.cos(a)
+        ty = base - 60 + 66 * math.sin(a)
+        c.line(tx - 8, ty - 12, tx + 8, ty + 12, 9, ORANGE_D)
     for i in range(3):                                    # back stripes
         c.arc(cx - 84 + i * 6, base - 190 + i * 44, 30, 16, 3.6, 5.6, 9, ORANGE_D)
         c.arc(cx + 84 - i * 6, base - 190 + i * 44, 30, 16, 3.8, 5.9, 9, ORANGE_D)
@@ -294,9 +308,14 @@ def draw():
     # blush
     c.ellipse(cx - 78, hy + 40, 20, 12, (246, 170, 150))
     c.ellipse(cx + 78, hy + 40, 20, 12, (246, 170, 150))
-    # halo of innocence
+    # halo of innocence, with two sparkles for extra believability
     c.arc(cx, hy - 176, 62, 18, 0, 2 * math.pi, 11, GOLD)
     c.arc(cx, hy - 176, 62, 18, 3.4, 5.9, 11, (255, 226, 140))
+    for sx, sy, sr in ((cx - 96, hy - 196, 16), (cx + 102, hy - 168, 12)):
+        c.polygon([(sx, sy - sr), (sx + sr // 3, sy - sr // 3), (sx + sr, sy),
+                   (sx + sr // 3, sy + sr // 3), (sx, sy + sr),
+                   (sx - sr // 3, sy + sr // 3), (sx - sr, sy),
+                   (sx - sr // 3, sy - sr // 3)], GOLD)
 
     return c
 
